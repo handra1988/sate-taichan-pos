@@ -1,0 +1,189 @@
+/* =========================================================
+   iPhone / iOS Safari adjustments
+   ========================================================= */
+
+:root {
+    --iphone-content-max: 1100px;
+    --iphone-radius: 18px;
+    --iphone-primary: #e63946;
+    --iphone-safe-bottom: env(safe-area-inset-bottom);
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevent Safari from zooming inputs when they are focused. */
+input,
+.form-input,
+.login-input-wrapper input,
+.qty-control input {
+    font-size: 16px;
+}
+
+input,
+button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* Comfortable touch targets and consistent visible focus. */
+button {
+    touch-action: manipulation;
+}
+
+.btn-lock,
+.btn-small,
+.btn-delete-small,
+.login-input-wrapper button,
+.modal-close,
+.pin-toggle,
+.qty-control button {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.btn-large,
+.btn-login {
+    min-height: 48px;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid rgba(230, 57, 70, .38);
+    outline-offset: 2px;
+}
+
+.login-input-wrapper:focus-within {
+    border-color: var(--iphone-primary);
+    box-shadow: 0 0 0 3px rgba(230, 57, 70, .12);
+}
+
+.login-input-wrapper input:focus-visible {
+    outline: none;
+}
+
+/* Safe-area-aware fixed navigation and mobile content spacing. */
+.bottom-nav {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 500;
+
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    height: calc(68px + var(--iphone-safe-bottom));
+    min-height: calc(68px + var(--iphone-safe-bottom));
+    padding: 6px 8px var(--iphone-safe-bottom);
+
+    background: #fff;
+}
+
+.nav-item {
+    min-width: 0;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    padding: 4px 2px;
+}
+
+body {
+    padding-bottom: calc(68px + var(--iphone-safe-bottom));
+}
+
+/* Modal sheets can scroll while the keyboard or short viewport is active. */
+.modal {
+    padding-bottom: calc(16px + var(--iphone-safe-bottom));
+}
+
+.modal-content {
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Keep grids flexible and protect values/names from overflow. */
+.menu-grid,
+.dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cart-item-info,
+.top-menu-name,
+.transaction-header,
+.transaction-card {
+    min-width: 0;
+}
+
+.cart-item-info strong,
+.top-menu-name,
+.transaction-header strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cart-item-right {
+    flex-shrink: 0;
+}
+
+.summary-row strong,
+.payment-total strong,
+.payment-change strong,
+.today-card strong,
+.stat-card strong,
+.monthly-card strong,
+.report-summary strong {
+    font-variant-numeric: tabular-nums;
+}
+
+/* iPhone compact widths and landscape devices. */
+@media (max-width: 390px) {
+    .page {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .monthly-card {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 700px) {
+    .menu-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .modal-content {
+        border-radius: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
