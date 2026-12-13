@@ -1001,6 +1001,196 @@ function simpanHPP() {
 
 
 /* =========================================================
+   BIAYA OPERASIONAL
+   ========================================================= */
+
+function tanggalLokalISO(tanggal = new Date()) {
+
+    const tahun =
+        tanggal.getFullYear();
+
+    const bulan =
+        String(tanggal.getMonth() + 1).padStart(2, "0");
+
+    const hari =
+        String(tanggal.getDate()).padStart(2, "0");
+
+
+    return `${tahun}-${bulan}-${hari}`;
+
+}
+
+
+function ambilBiayaOperasional() {
+
+    const data =
+        localStorage.getItem(
+            "sateTaichanRIA_biayaOperasional"
+        );
+
+
+    if (!data) return {};
+
+
+    try {
+
+        const biaya =
+            JSON.parse(data);
+
+
+        if (
+            !biaya
+            || typeof biaya !== "object"
+            || Array.isArray(biaya)
+        ) {
+
+            throw new TypeError(
+                "Data biaya operasional harus berupa objek tanggal dan nominal."
+            );
+
+        }
+
+
+        return biaya;
+
+    } catch (error) {
+
+        console.error(
+            "Gagal membaca biaya operasional:",
+            error
+        );
+
+        return {};
+
+    }
+
+}
+
+
+function nominalBiayaOperasional(jumlah) {
+
+    const nominal =
+        Number(jumlah);
+
+
+    return Number.isSafeInteger(nominal) && nominal >= 0
+        ? nominal
+        : 0;
+
+}
+
+
+function isiBiayaOperasionalTanggal() {
+
+    const tanggal =
+        document
+            .getElementById("biayaTanggal")
+            .value;
+
+    const jumlah =
+        document
+            .getElementById("biayaJumlah");
+
+    const biaya =
+        ambilBiayaOperasional();
+
+
+    jumlah.value =
+        tanggal && biaya[tanggal] !== undefined
+            ? biaya[tanggal]
+            : "";
+
+    document
+        .getElementById("biayaOperasionalStatus")
+        .textContent = "";
+
+}
+
+
+function simpanBiayaOperasional() {
+
+    const tanggal =
+        document
+            .getElementById("biayaTanggal")
+            .value;
+
+    const inputJumlah =
+        document
+            .getElementById("biayaJumlah");
+
+    const jumlah =
+        Number(inputJumlah.value);
+
+
+    if (!tanggal) {
+
+        alert("Pilih tanggal biaya operasional.");
+
+        return;
+
+    }
+
+
+    if (
+        inputJumlah.value === ""
+        || !Number.isSafeInteger(jumlah)
+        || jumlah < 0
+    ) {
+
+        alert(
+            "Masukkan total biaya berupa angka bulat minimal Rp0."
+        );
+
+        return;
+
+    }
+
+
+    let biaya;
+
+    try {
+
+        biaya =
+            ambilBiayaOperasional();
+
+
+        biaya[tanggal] =
+            jumlah;
+
+
+        localStorage.setItem(
+            "sateTaichanRIA_biayaOperasional",
+            JSON.stringify(biaya)
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Gagal menyimpan biaya operasional:",
+            error
+        );
+
+        alert(
+            "Gagal menyimpan biaya operasional. Periksa penyimpanan perangkat."
+        );
+
+        return;
+
+    }
+
+
+    document
+        .getElementById("biayaOperasionalStatus")
+        .textContent =
+        `Biaya untuk ${tanggal} berhasil disimpan di perangkat ini.`;
+
+
+    renderDashboard();
+
+}
+
+
+/* =========================================================
    HITUNG HPP TRANSAKSI
    ========================================================= */
 
@@ -1289,6 +1479,34 @@ function renderDashboard() {
     const dataBulan =
         hitungData(bulan);
 
+    const biayaOperasional =
+        ambilBiayaOperasional();
+
+    const hariIni =
+        tanggalLokalISO();
+
+    const biayaHari =
+        nominalBiayaOperasional(
+            biayaOperasional[hariIni]
+        );
+
+    const biayaBulan =
+        Object.entries(biayaOperasional)
+            .reduce(
+                (total, [tanggal, jumlah]) => {
+
+                    if (tanggal.slice(0, 7) !== hariIni.slice(0, 7)) {
+                        return total;
+                    }
+
+
+                    return total +
+                        nominalBiayaOperasional(jumlah);
+
+                },
+                0
+            );
+
 
     document
         .getElementById("dashOmzetHariIni")
@@ -1313,11 +1531,21 @@ function renderDashboard() {
         .textContent =
         formatRupiah(dataHari.hpp);
 
+    document
+        .getElementById("dashBiayaHariIni")
+        .textContent =
+        formatRupiah(biayaHari);
+
 
     document
         .getElementById("dashLabaHariIni")
         .textContent =
         formatRupiah(dataHari.laba);
+
+    document
+        .getElementById("dashLabaBersihHariIni")
+        .textContent =
+        formatRupiah(dataHari.laba - biayaHari);
 
 
     const rata =
@@ -1346,11 +1574,21 @@ function renderDashboard() {
         .textContent =
         formatRupiah(dataBulan.hpp);
 
+    document
+        .getElementById("dashBiayaBulan")
+        .textContent =
+        formatRupiah(biayaBulan);
+
 
     document
         .getElementById("dashLabaBulan")
         .textContent =
         formatRupiah(dataBulan.laba);
+
+    document
+        .getElementById("dashLabaBersihBulan")
+        .textContent =
+        formatRupiah(dataBulan.laba - biayaBulan);
 
 
     document
@@ -2138,6 +2376,15 @@ function renderSemuaData() {
 window.initAplikasi = function() {
 
     cekLogin();
+
+    const inputTanggalBiaya =
+        document.getElementById("biayaTanggal");
+
+
+    inputTanggalBiaya.value =
+        tanggalLokalISO();
+
+    isiBiayaOperasionalTanggal();
 
     renderMenu();
 
