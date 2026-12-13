@@ -352,11 +352,8 @@ svg {
 .top-menu-name { min-width: 0; font-size: 14px; overflow-wrap: anywhere; }
 .top-menu-row > strong { max-width: 100%; font-size: 12px; text-align: right; overflow-wrap: anywhere; }
 
-/* TRANSACTION HISTORY */
-.recent-transactions,
-.riwayat-list { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+/* TRANSACTION CARDS */
 .transaction-card { min-width: 0; padding: 14px; border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-card); }
-.transaction-card.compact { border: 1px solid #eee; box-shadow: none; }
 .transaction-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; min-width: 0; }
 .transaction-header > div { min-width: 0; }
 .transaction-header strong { display: block; color: var(--color-primary-dark); font-size: 17px; overflow-wrap: anywhere; }
@@ -364,8 +361,6 @@ svg {
 .transaction-badge { flex: 0 0 auto; padding: 6px 9px; border-radius: var(--radius-sm); background: #fff0f1; color: var(--color-primary-dark); font-size: 12px; font-weight: 700; }
 .transaction-items { margin-top: 12px; padding: 10px; border-radius: var(--radius-sm); background: #f4f5f6; color: #444; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
 .transaction-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
-.history-info { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding: 12px; border-radius: var(--radius-md); background: var(--color-surface); color: #444; font-size: 12px; }
-.history-info span { min-width: 0; overflow-wrap: anywhere; }
 
 /* REPORT */
 .report-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }

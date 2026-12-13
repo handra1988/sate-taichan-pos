@@ -351,13 +351,6 @@ function bukaHalaman(namaHalaman) {
 
     });
 
-
-    if (namaHalaman === "riwayat") {
-
-        renderRiwayat();
-
-    }
-
 }
 
 
@@ -1422,8 +1415,6 @@ function renderDashboard() {
 
     renderTopMenu(hari);
 
-    renderDashboardRecent();
-
 }
 
 
@@ -1521,124 +1512,15 @@ function renderTopMenu(transaksi) {
 
 
 /* =========================================================
-   DASHBOARD TRANSAKSI TERBARU
-   ========================================================= */
-
-function renderDashboardRecent() {
-
-    const container =
-        document.getElementById(
-            "dashboardRecentTransactions"
-        );
-
-
-    const transaksi =
-        semuaTransaksi.slice(0, 5);
-
-
-    if (transaksi.length === 0) {
-
-        container.innerHTML = `
-
-            <div class="empty-state">
-                Belum ada transaksi
-            </div>
-
-        `;
-
-        return;
-
-    }
-
-
-    container.innerHTML = "";
-
-
-    transaksi.forEach(data => {
-
-        const item =
-            buatKartuTransaksi(
-                data,
-                true
-            );
-
-
-        container.appendChild(item);
-
-    });
-
-}
-
-
-/* =========================================================
-   RIWAYAT TRANSAKSI
-   ========================================================= */
-
-function renderRiwayat() {
-
-    const container =
-        document.getElementById(
-            "riwayatList"
-        );
-
-
-    document
-        .getElementById("jumlahRiwayat")
-        .textContent =
-        semuaTransaksi.length +
-        " transaksi";
-
-
-    if (semuaTransaksi.length === 0) {
-
-        container.innerHTML = `
-
-            <div class="empty-state">
-                Belum ada transaksi
-            </div>
-
-        `;
-
-        return;
-
-    }
-
-
-    container.innerHTML = "";
-
-
-    semuaTransaksi.forEach(data => {
-
-        const card =
-            buatKartuTransaksi(
-                data,
-                false
-            );
-
-
-        container.appendChild(card);
-
-    });
-
-}
-
-
-/* =========================================================
    BUAT KARTU TRANSAKSI
    ========================================================= */
 
-function buatKartuTransaksi(
-    transaksi,
-    compact = false
-) {
+function buatKartuTransaksi(transaksi) {
 
     const card =
         document.createElement("div");
 
-    card.className =
-        compact
-            ? "transaction-card compact"
-            : "transaction-card";
+    card.className = "transaction-card";
 
 
     const waktu =
@@ -1865,7 +1747,7 @@ function tutupModalDetail() {
    LAPORAN DETAIL
    ========================================================= */
 
-function bukaDetailRiwayat(
+function bukaDetailLaporan(
     tipe,
     key,
     label
@@ -1921,10 +1803,7 @@ function bukaDetailRiwayat(
         transaksi.forEach(data => {
 
             const card =
-                buatKartuTransaksi(
-                    data,
-                    false
-                );
+                buatKartuTransaksi(data);
 
 
             container.appendChild(card);
@@ -2178,7 +2057,6 @@ async function konfirmasiHapusTransaksi() {
            - Jumlah transaksi
            - HPP
            - Laba
-           - Riwayat
            - Laporan
         */
 
@@ -2247,8 +2125,6 @@ document
 function renderSemuaData() {
 
     renderDashboard();
-
-    renderRiwayat();
 
     renderHPP();
 

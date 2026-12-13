@@ -231,55 +231,6 @@
         </section>
 
 
-        <section class="dashboard-section">
-
-            <div class="section-heading">
-                <h3>🧾 Transaksi Terbaru</h3>
-
-                <button
-                    class="btn-small"
-                    onclick="bukaHalaman('riwayat')"
-                >
-                    Lihat Semua
-                </button>
-            </div>
-
-            <div id="dashboardRecentTransactions"
-                 class="recent-transactions">
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- ================= RIWAYAT ================= -->
-    <main id="page-riwayat" class="page">
-
-        <div class="page-title">
-
-            <div>
-                <h2>Riwayat Transaksi</h2>
-                <p>Kelola transaksi yang sudah tersimpan</p>
-            </div>
-
-        </div>
-
-
-        <div class="history-info">
-            <span>🧾 Semua transaksi terbaru</span>
-            <span id="jumlahRiwayat">0 transaksi</span>
-        </div>
-
-
-        <section id="riwayatList" class="riwayat-list">
-
-            <div class="empty-state">
-                Belum ada transaksi
-            </div>
-
-        </section>
-
     </main>
 
 
@@ -370,14 +321,14 @@
 
                 <button
                     class="btn-primary"
-                    onclick="bukaDetailRiwayat('hari', null, 'Transaksi Hari Ini')"
+                    onclick="bukaDetailLaporan('hari', null, 'Transaksi Hari Ini')"
                 >
                     📅 Transaksi Hari Ini
                 </button>
 
                 <button
                     class="btn-secondary"
-                    onclick="bukaDetailRiwayat('bulan', null, 'Transaksi Bulan Ini')"
+                    onclick="bukaDetailLaporan('bulan', null, 'Transaksi Bulan Ini')"
                 >
                     📆 Transaksi Bulan Ini
                 </button>
@@ -439,15 +390,6 @@
         >
             <span>📊</span>
             <small>Dashboard</small>
-        </button>
-
-        <button
-            class="nav-item"
-            data-page="riwayat"
-            onclick="bukaHalaman('riwayat')"
-        >
-            <span>🧾</span>
-            <small>Riwayat</small>
         </button>
 
         <button
