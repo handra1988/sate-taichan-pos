@@ -259,23 +259,19 @@
         <div class="page-title">
             <div>
                 <h2>Biaya Operasional</h2>
-                <p>Catat pengeluaran modal harian</p>
+                <p>Catat belanja usaha berdasarkan tanggal</p>
             </div>
         </div>
 
         <section class="dashboard-section">
 
-            <div class="section-heading">
-                <h3>💸 Pengeluaran Modal Harian</h3>
-            </div>
-
             <p class="expense-hint">
-                Masukkan nominal untuk setiap kategori modal pada satu tanggal.
+                Isi nominal belanja pada kategori yang sesuai.
             </p>
 
             <div class="expense-form">
                 <div class="expense-field expense-date">
-                    <label for="biayaTanggal">Tanggal</label>
+                    <label for="biayaTanggal">Tanggal pengeluaran</label>
                     <input
                         type="date"
                         id="biayaTanggal"
@@ -284,10 +280,15 @@
                     >
                 </div>
 
+                <div class="expense-list-heading">
+                    <strong>Rincian belanja</strong>
+                    <span>Nominal (Rp)</span>
+                </div>
+
                 <div id="modalHarianList" class="expense-modal-list"></div>
 
                 <div class="expense-total">
-                    <span>Total Pengeluaran Modal</span>
+                    <span>Total pengeluaran</span>
                     <strong id="biayaJumlahTotal">Rp0</strong>
                 </div>
 
@@ -296,7 +297,7 @@
                     class="btn-primary"
                     onclick="simpanBiayaOperasional()"
                 >
-                    Simpan Biaya
+                    Simpan Pengeluaran
                 </button>
             </div>
 
