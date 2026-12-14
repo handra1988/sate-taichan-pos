@@ -115,6 +115,26 @@ const MENU = [
 ];
 
 
+const MODAL_HARIAN = [
+    { id: "ayam", nama: "Ayam" },
+    { id: "cabe_rawit", nama: "Cabe rawit" },
+    { id: "cabe_bulat", nama: "Cabe bulat" },
+    { id: "baput", nama: "Baput" },
+    { id: "saus_tiram", nama: "Saus tiram" },
+    { id: "masako", nama: "Masako" },
+    { id: "ladaku", nama: "Ladaku" },
+    { id: "bagor", nama: "Bagor" },
+    { id: "totole", nama: "Totole" },
+    { id: "lontong", nama: "Lontong" },
+    { id: "kotak_l", nama: "Kotak L" },
+    { id: "plastik_24", nama: "Plastik 24" },
+    { id: "tusuk_sate", nama: "Tusuk sate" },
+    { id: "sarung_tangan", nama: "Sarung tangan" },
+    { id: "gas", nama: "Gas" },
+    { id: "listrik", nama: "Listrik" }
+];
+
+
 /* =========================================================
    VARIABLE
    ========================================================= */
@@ -1068,103 +1088,166 @@ function ambilBiayaOperasional() {
 
 
 function nominalBiayaOperasional(jumlah) {
+    if (typeof jumlah === "object" && jumlah !== null) {
+        if (Number.isSafeInteger(Number(jumlah.total)) && Number(jumlah.total) >= 0) {
+            return Number(jumlah.total);
+        }
 
-    const nominal =
-        Number(jumlah);
+        if (typeof jumlah.items === "object" && jumlah.items !== null) {
+            return Object.values(jumlah.items).reduce((total, nominal) => {
+                const angka = Number(nominal);
+                return total + (
+                    Number.isSafeInteger(angka) && angka >= 0
+                        ? angka
+                        : 0
+                );
+            }, 0);
+        }
 
+        return 0;
+    }
+
+    const nominal = Number(jumlah);
 
     return Number.isSafeInteger(nominal) && nominal >= 0
         ? nominal
         : 0;
-
 }
 
 
 function isiBiayaOperasionalTanggal() {
-
     const tanggal =
         document
             .getElementById("biayaTanggal")
             .value;
-
-    const jumlah =
-        document
-            .getElementById("biayaJumlah");
 
     const biaya =
         ambilBiayaOperasional();
 
-
-    jumlah.value =
+    let itemNominal = {};
+    let dataTanggal =
         tanggal && biaya[tanggal] !== undefined
             ? biaya[tanggal]
-            : "";
+            : null;
+
+    if (typeof dataTanggal === "object" && dataTanggal !== null) {
+        itemNominal =
+            typeof dataTanggal.items === "object" && dataTanggal.items !== null
+                ? dataTanggal.items
+                : {};
+    }
+
+    renderModalHarian(itemNominal);
 
     document
         .getElementById("biayaOperasionalStatus")
-        .textContent = "";
+        .textContent =
+        typeof dataTanggal === "number"
+            ? `Data lama tanggal ini tercatat Rp${nominalBiayaOperasional(dataTanggal).toLocaleString("id-ID")}. Pilih kategori baru untuk mengganti.`
+            : "";
+}
 
+
+function renderModalHarian(itemNominal = {}) {
+    const container =
+        document.getElementById("modalHarianList");
+
+    container.innerHTML = MODAL_HARIAN.map(item => `
+        <div class="expense-modal-row">
+            <label for="modal_${item.id}">${item.nama}</label>
+            <input
+                type="number"
+                id="modal_${item.id}"
+                class="expense-modal-input"
+                data-modal-id="${item.id}"
+                min="0"
+                step="1"
+                inputmode="numeric"
+                placeholder="0"
+                value="${nominalBiayaOperasional(itemNominal[item.id]) || ""}"
+                oninput="updateTotalPengeluaranModal()"
+            >
+        </div>
+    `).join("");
+
+    updateTotalPengeluaranModal();
+}
+
+
+function updateTotalPengeluaranModal() {
+    let total = 0;
+
+    document
+        .querySelectorAll("[data-modal-id]")
+        .forEach(input => {
+            const nominal = Number(input.value);
+            if (Number.isSafeInteger(nominal) && nominal >= 0) {
+                total += nominal;
+            }
+        });
+
+    document
+        .getElementById("biayaJumlahTotal")
+        .textContent =
+        formatRupiah(total);
+
+    return total;
 }
 
 
 function simpanBiayaOperasional() {
-
     const tanggal =
         document
             .getElementById("biayaTanggal")
             .value;
 
-    const inputJumlah =
-        document
-            .getElementById("biayaJumlah");
-
-    const jumlah =
-        Number(inputJumlah.value);
-
-
     if (!tanggal) {
-
         alert("Pilih tanggal biaya operasional.");
-
         return;
-
     }
 
+    const items = {};
+    let adaNominalTidakValid = false;
+    let total = 0;
 
-    if (
-        inputJumlah.value === ""
-        || !Number.isSafeInteger(jumlah)
-        || jumlah < 0
-    ) {
+    document
+        .querySelectorAll("[data-modal-id]")
+        .forEach(input => {
+            const nominal =
+                input.value === ""
+                    ? 0
+                    : Number(input.value);
 
-        alert(
-            "Masukkan total biaya berupa angka bulat minimal Rp0."
-        );
+            if (!Number.isSafeInteger(nominal) || nominal < 0) {
+                adaNominalTidakValid = true;
+            } else {
+                items[input.dataset.modalId] = nominal;
+                total += nominal;
+            }
+        });
 
+    if (adaNominalTidakValid) {
+        alert("Masukkan nominal berupa angka bulat minimal Rp0.");
         return;
-
     }
-
 
     let biaya;
 
     try {
-
         biaya =
             ambilBiayaOperasional();
 
-
         biaya[tanggal] =
-            jumlah;
-
+            {
+                total,
+                items
+            };
 
         localStorage.setItem(
             "sateTaichanRIA_biayaOperasional",
             JSON.stringify(biaya)
         );
-
     } catch (error) {
-
         console.error(
             "Gagal menyimpan biaya operasional:",
             error
@@ -1173,20 +1256,15 @@ function simpanBiayaOperasional() {
         alert(
             "Gagal menyimpan biaya operasional. Periksa penyimpanan perangkat."
         );
-
         return;
-
     }
-
 
     document
         .getElementById("biayaOperasionalStatus")
         .textContent =
-        `Biaya untuk ${tanggal} berhasil disimpan di perangkat ini.`;
-
+        `Pengeluaran modal untuk ${tanggal} sebesar ${formatRupiah(total)} berhasil disimpan.`;
 
     renderDashboard();
-
 }
 
 
@@ -1626,6 +1704,16 @@ function renderDashboard() {
         .textContent =
         formatRupiah(dataHari.laba);
 
+    document
+        .getElementById("laporanBiayaHari")
+        .textContent =
+        formatRupiah(biayaHari);
+
+    document
+        .getElementById("laporanLabaBersihHari")
+        .textContent =
+        formatRupiah(dataHari.laba - biayaHari);
+
 
     document
         .getElementById("laporanOmzetBulan")
@@ -1649,6 +1737,16 @@ function renderDashboard() {
         .getElementById("laporanLabaBulan")
         .textContent =
         formatRupiah(dataBulan.laba);
+
+    document
+        .getElementById("laporanBiayaBulan")
+        .textContent =
+        formatRupiah(biayaBulan);
+
+    document
+        .getElementById("laporanLabaBersihBulan")
+        .textContent =
+        formatRupiah(dataBulan.laba - biayaBulan);
 
 
     renderTopMenu(hari);
