@@ -200,48 +200,6 @@
         <section class="dashboard-section">
 
             <div class="section-heading">
-                <h3>💸 Biaya Operasional</h3>
-            </div>
-
-            <p class="expense-hint">
-                Masukkan nominal untuk setiap kategori modal pada satu tanggal.
-            </p>
-
-            <div class="expense-form">
-                <div class="expense-field expense-date">
-                    <label for="biayaTanggal">Tanggal</label>
-                    <input
-                        type="date"
-                        id="biayaTanggal"
-                        class="expense-input"
-                        onchange="isiBiayaOperasionalTanggal()"
-                    >
-                </div>
-
-                <div id="modalHarianList" class="expense-modal-list"></div>
-
-                <div class="expense-total">
-                    <span>Total Pengeluaran Modal</span>
-                    <strong id="biayaJumlahTotal">Rp0</strong>
-                </div>
-
-                <button
-                    type="button"
-                    class="btn-primary"
-                    onclick="simpanBiayaOperasional()"
-                >
-                    Simpan Biaya
-                </button>
-            </div>
-
-            <p id="biayaOperasionalStatus" class="expense-status" aria-live="polite"></p>
-
-        </section>
-
-
-        <section class="dashboard-section">
-
-            <div class="section-heading">
                 <h3>🔥 Menu Terlaris Hari Ini</h3>
             </div>
 
@@ -291,6 +249,60 @@
 
         </section>
 
+
+    </main>
+
+
+    <!-- ================= BIAYA OPERASIONAL ================= -->
+    <main id="page-biaya" class="page">
+
+        <div class="page-title">
+            <div>
+                <h2>Biaya Operasional</h2>
+                <p>Catat pengeluaran modal harian</p>
+            </div>
+        </div>
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <h3>💸 Pengeluaran Modal Harian</h3>
+            </div>
+
+            <p class="expense-hint">
+                Masukkan nominal untuk setiap kategori modal pada satu tanggal.
+            </p>
+
+            <div class="expense-form">
+                <div class="expense-field expense-date">
+                    <label for="biayaTanggal">Tanggal</label>
+                    <input
+                        type="date"
+                        id="biayaTanggal"
+                        class="expense-input"
+                        onchange="isiBiayaOperasionalTanggal()"
+                    >
+                </div>
+
+                <div id="modalHarianList" class="expense-modal-list"></div>
+
+                <div class="expense-total">
+                    <span>Total Pengeluaran Modal</span>
+                    <strong id="biayaJumlahTotal">Rp0</strong>
+                </div>
+
+                <button
+                    type="button"
+                    class="btn-primary"
+                    onclick="simpanBiayaOperasional()"
+                >
+                    Simpan Biaya
+                </button>
+            </div>
+
+            <p id="biayaOperasionalStatus" class="expense-status" aria-live="polite"></p>
+
+        </section>
 
     </main>
 
@@ -471,6 +483,15 @@
         >
             <span>📊</span>
             <small>Dashboard</small>
+        </button>
+
+        <button
+            class="nav-item"
+            data-page="biaya"
+            onclick="bukaHalaman('biaya')"
+        >
+            <span>💸</span>
+            <small>Biaya</small>
         </button>
 
         <button
