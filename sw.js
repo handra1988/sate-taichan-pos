@@ -1,4 +1,4 @@
-const CACHE_NAME = "sate-taichan-pos-v6";
+const CACHE_NAME = "sate-taichan-pos-v7";
 
 const CORE_ASSETS = [
   "./",
@@ -6,8 +6,9 @@ const CORE_ASSETS = [
   "./style.css",
   "./app.js",
   "./manifest.json",
-  "./assets/icon.svg",
-  "./assets/apple-touch-icon.svg"
+  "./assets/logo-192.png",
+  "./assets/logo-512.png",
+  "./assets/apple-touch-icon.png"
 ];
 
 self.addEventListener("install", event => {

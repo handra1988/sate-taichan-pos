@@ -111,7 +111,14 @@ svg {
     box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
 }
 
-.login-logo { margin-bottom: 10px; font-size: 60px; line-height: 1; }
+.login-logo {
+    display: block;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    object-fit: cover;
+}
 .login-box h1 { color: var(--color-primary); font-size: 26px; line-height: 1.2; }
 .login-subtitle { margin: 7px 0 22px; color: var(--color-muted); }
 
@@ -175,6 +182,21 @@ svg {
     color: #fff;
     background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
     box-shadow: var(--shadow-header);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 9px;
+}
+
+.brand-logo {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 .brand-title { font-size: 19px; font-weight: 800; line-height: 1.25; }
@@ -637,7 +659,7 @@ button:active:not(:disabled) { filter: brightness(.96); }
 @media (orientation: landscape) and (max-height: 500px) {
     .login-overlay { align-items: flex-start; }
     .login-box { margin: auto; padding-top: 18px; padding-bottom: 18px; }
-    .login-logo { font-size: 42px; }
+    .login-logo { width: 96px; height: 96px; }
     .modal { align-items: flex-start; }
     .modal-content { margin: 4px auto; }
 }
