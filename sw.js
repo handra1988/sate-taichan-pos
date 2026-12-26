@@ -1,4 +1,4 @@
-const CACHE_NAME = "sate-taichan-pos-v7";
+const CACHE_NAME = "sate-taichan-pos-v8";
 
 const CORE_ASSETS = [
   "./",

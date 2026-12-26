@@ -173,6 +173,52 @@ function formatRupiah(angka) {
 }
 
 
+function nilaiInputRupiah(nilai) {
+
+    const angka =
+        String(nilai || "")
+            .replace(/\D/g, "");
+
+    return Number(angka) || 0;
+
+}
+
+
+function formatInputRupiah(input) {
+
+    const posisiKursor =
+        input.selectionStart ?? input.value.length;
+
+    const jumlahDigitSebelumKursor =
+        input.value
+            .slice(0, posisiKursor)
+            .replace(/\D/g, "")
+            .length;
+
+    const angka =
+        input.value.replace(/\D/g, "");
+
+    input.value =
+        angka ? formatRupiah(angka) : "";
+
+    let posisiBaru = 0;
+    let jumlahDigit = 0;
+
+    while (
+        posisiBaru < input.value.length &&
+        jumlahDigit < jumlahDigitSebelumKursor
+    ) {
+        if (/\d/.test(input.value[posisiBaru])) {
+            jumlahDigit++;
+        }
+        posisiBaru++;
+    }
+
+    input.setSelectionRange(posisiBaru, posisiBaru);
+
+}
+
+
 /* =========================================================
    FORMAT TANGGAL
    ========================================================= */
@@ -752,11 +798,13 @@ document
     .getElementById("uangDiterima")
     .addEventListener("input", function() {
 
+        formatInputRupiah(this);
+
         const total =
             hitungTotalKeranjang();
 
         const diterima =
-            Number(this.value) || 0;
+            nilaiInputRupiah(this.value);
 
         const kembali =
             Math.max(
@@ -953,11 +1001,11 @@ async function simpanTransaksi() {
 
 
     const uangDiterima =
-        Number(
+        nilaiInputRupiah(
             document
                 .getElementById("uangDiterima")
                 .value
-        ) || 0;
+        );
 
 
     if (uangDiterima < total) {
