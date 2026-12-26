@@ -397,27 +397,14 @@ function renderMenu() {
 
         button.onclick = () => bukaModalQty(menu.id);
 
-
         button.innerHTML = `
-
-            <div class="menu-icon">
-                🍢
-            </div>
-
             <strong>
                 ${menu.nama}
             </strong>
 
-            ${
-                menu.deskripsi
-                ? `<small>${menu.deskripsi}</small>`
-                : ""
-            }
-
             <span class="menu-price">
                 ${formatRupiah(menu.harga)}
             </span>
-
         `;
 
 
