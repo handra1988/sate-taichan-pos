@@ -589,11 +589,67 @@
             <strong id="uangKembalian">Rp0</strong>
         </div>
 
+        <label for="nomorWhatsApp">Nomor WhatsApp pembeli (opsional)</label>
+
+        <input
+            type="tel"
+            id="nomorWhatsApp"
+            class="form-input"
+            placeholder="Contoh: 081234567890"
+            inputmode="tel"
+            autocomplete="tel"
+        >
+
+        <p id="nomorWhatsAppError" class="form-error"></p>
+
         <button
             class="btn-primary btn-large"
             onclick="simpanTransaksi()"
         >
             ✅ Simpan Transaksi
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MODAL STRUK WHATSAPP ================= -->
+<div id="whatsappReceiptModal" class="modal">
+
+    <div class="modal-content whatsapp-receipt-modal">
+
+        <button
+            class="modal-close"
+            type="button"
+            onclick="tutupModalStrukWhatsApp()"
+            aria-label="Tutup"
+        >
+            ×
+        </button>
+
+        <div class="success-icon">✓</div>
+        <h3>Transaksi berhasil</h3>
+
+        <p id="whatsappReceiptInfo" class="whatsapp-receipt-info">
+            Struk digital siap dikirim.
+        </p>
+
+        <button
+            id="btnKirimWhatsApp"
+            class="btn-primary btn-large"
+            type="button"
+            onclick="kirimStrukWhatsAppTerakhir()"
+        >
+            💬 Kirim Struk via WhatsApp
+        </button>
+
+        <button
+            class="btn-secondary btn-large"
+            type="button"
+            onclick="tutupModalStrukWhatsApp()"
+        >
+            Selesai
         </button>
 
     </div>

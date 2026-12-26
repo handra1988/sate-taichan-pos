@@ -149,6 +149,8 @@ let semuaTransaksi = [];
 
 let transaksiAkanDihapus = null;
 
+let transaksiTerakhirWhatsApp = null;
+
 
 /* =========================================================
    FORMAT RUPIAH
@@ -719,6 +721,14 @@ function bukaModalPembayaran() {
         .getElementById("uangDiterima")
         .value = "";
 
+    document
+        .getElementById("nomorWhatsApp")
+        .value = "";
+
+    document
+        .getElementById("nomorWhatsAppError")
+        .textContent = "";
+
 
     document
         .getElementById("uangKembalian")
@@ -777,6 +787,166 @@ document
 
 
 /* =========================================================
+   STRUK DIGITAL WHATSAPP
+   ========================================================= */
+
+function normalisasiNomorWhatsApp(nomor) {
+
+    let digits =
+        String(nomor || "")
+            .replace(/\D/g, "");
+
+    if (!digits) return "";
+
+    if (digits.startsWith("0")) {
+
+        digits = "62" + digits.slice(1);
+
+    } else if (digits.startsWith("8")) {
+
+        digits = "62" + digits;
+
+    }
+
+    if (
+        !digits.startsWith("62") ||
+        digits.length < 10 ||
+        digits.length > 15
+    ) {
+
+        return "";
+
+    }
+
+    return digits;
+
+}
+
+
+function buatTeksStrukWhatsApp(transaksi) {
+
+    const waktu =
+        formatTanggal(transaksi.waktu);
+
+    const itemLines =
+        transaksi.items
+            ? transaksi.items.map(item =>
+                `- ${item.nama} x${item.jumlah} = ${formatRupiah(
+                    Number(item.harga) * Number(item.jumlah)
+                )}`
+            )
+            : [];
+
+    return [
+        "*SATE TAICHAN RIA*",
+        `No. Transaksi: ${transaksi.id || "-"}`,
+        `Tanggal: ${waktu}`,
+        "",
+        "Pesanan:",
+        ...itemLines,
+        "",
+        `*Total: ${formatRupiah(transaksi.totalBayar)}*`,
+        `Diterima: ${formatRupiah(transaksi.uangDiterima)}`,
+        `Kembalian: ${formatRupiah(transaksi.uangKembalian)}`,
+        "",
+        "Terima kasih atas kunjungan Anda."
+    ].join("\n");
+
+}
+
+
+function bukaModalStrukWhatsApp(transaksi) {
+
+    const modal =
+        document
+            .getElementById("whatsappReceiptModal");
+
+    const info =
+        document
+            .getElementById("whatsappReceiptInfo");
+
+    const tombol =
+        document
+            .getElementById("btnKirimWhatsApp");
+
+    if (transaksi.nomorWhatsApp) {
+
+        info.textContent =
+            `Struk akan dikirim ke +${transaksi.nomorWhatsApp}.`;
+
+        tombol.disabled = false;
+
+    } else {
+
+        info.textContent =
+            "Nomor WhatsApp tidak diisi. Struk bisa dikirim dari detail transaksi nanti.";
+
+        tombol.disabled = true;
+
+    }
+
+    modal.classList.add("show");
+
+}
+
+
+function tutupModalStrukWhatsApp() {
+
+    document
+        .getElementById("whatsappReceiptModal")
+        .classList.remove("show");
+
+}
+
+
+function kirimStrukWhatsAppTerakhir() {
+
+    kirimStrukWhatsApp(
+        transaksiTerakhirWhatsApp
+    );
+
+}
+
+
+function kirimStrukWhatsApp(transaksi) {
+
+    if (!transaksi || !transaksi.nomorWhatsApp) {
+
+        alert(
+            "Nomor WhatsApp belum tersedia."
+        );
+
+        return;
+
+    }
+
+    const nomor =
+        normalisasiNomorWhatsApp(
+            transaksi.nomorWhatsApp
+        );
+
+    if (!nomor) {
+
+        alert(
+            "Nomor WhatsApp tidak valid."
+        );
+
+        return;
+
+    }
+
+    const teks =
+        buatTeksStrukWhatsApp(transaksi);
+
+    const url =
+        `https://wa.me/${nomor}?text=${encodeURIComponent(teks)}`;
+
+    window.open(url, "_blank", "noopener,noreferrer");
+
+}
+
+
+/* =========================================================
    SIMPAN TRANSAKSI
    ========================================================= */
 
@@ -817,10 +987,43 @@ async function simpanTransaksi() {
     const uangKembalian =
         uangDiterima - total;
 
+    const nomorInput =
+        document
+            .getElementById("nomorWhatsApp")
+            .value;
+
+    let nomorWhatsApp = "";
+
+    if (nomorInput.trim()) {
+
+        nomorWhatsApp =
+            normalisasiNomorWhatsApp(nomorInput);
+
+        if (!nomorWhatsApp) {
+
+            document
+                .getElementById("nomorWhatsAppError")
+                .textContent =
+                "Format nomor WhatsApp tidak valid.";
+
+            document
+                .getElementById("nomorWhatsApp")
+                .focus();
+
+            return;
+
+        }
+
+    }
+
+    document
+        .getElementById("nomorWhatsAppError")
+        .textContent = "";
+
 
     try {
 
-        await window.addDoc(
+        const transaksiRef = await window.addDoc(
 
             window.collection(
                 window.db,
@@ -847,6 +1050,8 @@ async function simpanTransaksi() {
 
                 uangKembalian: uangKembalian,
 
+                nomorWhatsApp: nomorWhatsApp,
+
                 waktu: new Date(),
 
                 /*
@@ -859,11 +1064,19 @@ async function simpanTransaksi() {
 
         );
 
-
-        alert(
-            "✅ Transaksi berhasil disimpan."
-        );
-
+        transaksiTerakhirWhatsApp = {
+            id: transaksiRef.id,
+            items: keranjang.map(item => ({
+                nama: item.nama,
+                harga: item.harga,
+                jumlah: item.jumlah
+            })),
+            totalBayar: total,
+            uangDiterima: uangDiterima,
+            uangKembalian: uangKembalian,
+            nomorWhatsApp: nomorWhatsApp,
+            waktu: new Date()
+        };
 
         keranjang = [];
 
@@ -871,6 +1084,9 @@ async function simpanTransaksi() {
 
         tutupModalPembayaran();
 
+        bukaModalStrukWhatsApp(
+            transaksiTerakhirWhatsApp
+        );
 
     } catch (error) {
 
@@ -2053,6 +2269,15 @@ function bukaDetailTransaksiById(id) {
             </div>
 
 
+            ${transaksi.nomorWhatsApp ? `
+                <button
+                    class="btn-primary btn-large"
+                    onclick="kirimStrukWhatsAppById('${transaksi.id}')"
+                >
+                    💬 Kirim Struk via WhatsApp
+                </button>
+            ` : ""}
+
             <button
                 class="btn-danger btn-large"
                 onclick="bukaModalHapusTransaksi('${transaksi.id}'); tutupModalDetail();"
@@ -2066,6 +2291,28 @@ function bukaDetailTransaksiById(id) {
     document
         .getElementById("detailModal")
         .classList.add("show");
+
+}
+
+
+function kirimStrukWhatsAppById(id) {
+
+    const transaksi =
+        semuaTransaksi.find(
+            item => item.id === id
+        );
+
+    if (!transaksi) {
+
+        alert(
+            "Transaksi tidak ditemukan."
+        );
+
+        return;
+
+    }
+
+    kirimStrukWhatsApp(transaksi);
 
 }
 

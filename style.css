@@ -495,7 +495,8 @@ svg {
 .form-input,
 .modal-content input[type="number"],
 .modal-content input[type="text"],
-.modal-content input[type="password"] {
+.modal-content input[type="password"],
+.modal-content input[type="tel"] {
     min-height: 48px;
     padding: 11px 12px;
     border: 1px solid #bdbdbd;
@@ -510,6 +511,28 @@ svg {
 .payment-change { margin-top: 12px; margin-bottom: 8px; }
 .payment-total strong,
 .payment-change strong { color: var(--color-primary-dark); font-size: 19px; text-align: right; overflow-wrap: anywhere; }
+
+/* DIGITAL RECEIPT */
+.whatsapp-receipt-modal { text-align: center; }
+.whatsapp-receipt-modal h3 { margin: 8px 0 10px; }
+.success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: #e8f7ed;
+    color: #16843b;
+    font-size: 34px;
+    font-weight: 800;
+}
+.whatsapp-receipt-info {
+    margin: 0 0 10px;
+    color: var(--color-muted);
+    font-size: 13px;
+}
 
 /* DETAIL AND DELETE TRANSACTION */
 .detail-info { display: grid; gap: 8px; margin-bottom: 15px; }
