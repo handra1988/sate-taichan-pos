@@ -25,9 +25,9 @@
   ],
   "start_url": "./",
   "scope": "./",
-  "background_color": "#17181C",
+  "background_color": "#1b2b23",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
-  "theme_color": "#17181C",
+  "theme_color": "#1b2b23",
   "orientation": "portrait-primary"
 }
